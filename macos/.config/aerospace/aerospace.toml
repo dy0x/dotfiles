@@ -146,6 +146,14 @@ if.app-id = "com.apple.finder"
 run = "layout floating"
 
 [[on-window-detected]]
+if.app-id = "com.jagex.launcher"
+run = "layout floating"
+
+[[on-window-detected]]
+if.app-id = "net.runelite.launcher"
+run = "layout floating"
+
+[[on-window-detected]]
 if.app-id = "com.apple.dt.Xcode"
 run = ["move-node-to-workspace 0"]
 
