@@ -13,6 +13,9 @@ M.themes = {
   { name = 'Gruvbox Dark (your original)', scheme = 'gruvbox', background = 'dark' },
 }
 
+-- True while apply() runs, so OptionSet listeners can ignore our own 'background' writes.
+M.applying = false
+
 function M.apply(theme)
   if theme.scheme == 'gruvbox' then
     require('gruvbox').setup {
@@ -20,8 +23,13 @@ function M.apply(theme)
       transparent_mode = theme.background == 'dark',
     }
   end
-  vim.o.background = theme.background
-  vim.cmd.colorscheme(theme.scheme)
+  M.applying = true
+  local ok, err = pcall(function()
+    vim.o.background = theme.background
+    vim.cmd.colorscheme(theme.scheme)
+  end)
+  M.applying = false
+  if not ok then error(err, 0) end
 end
 
 function M.pick()

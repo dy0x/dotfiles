@@ -120,7 +120,8 @@ yazicd() {
     rm -f -- "$tmp"
 }
 
-hermes() {
+# Run Hermes on the remote host (named to avoid the local hermes command).
+rhermes() {
     local remote_command="/home/hermes/.local/bin/hermes"
     local tmux_window old_window_name old_auto_rename exit_code
     if [[ -n "$TMUX" && -n "$TMUX_PANE" ]]; then
