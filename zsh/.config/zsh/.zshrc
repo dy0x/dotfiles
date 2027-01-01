@@ -29,6 +29,8 @@ if $IS_MAC; then
 elif $IS_LINUX; then
   if [[ -r /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
     source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+  elif [[ -r /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
   fi
   # (cat ~/.cache/wal/sequences &)
 fi
@@ -205,7 +207,7 @@ export NVM_DIR="$HOME/.config/nvm"
 # opencode
 export PATH=/Users/dylanoxenbridge/.opencode/bin:$PATH
 
-. "$HOME/.local/share/../bin/env"
+[ -r "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
 # bun completions
 [ -s "/Users/dylanoxenbridge/.bun/_bun" ] && source "/Users/dylanoxenbridge/.bun/_bun"
